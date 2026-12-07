@@ -1,0 +1,1 @@
+Rule2 ON Event#internet_ok DO Backlog Var1 0; Var2 0; Var3 0; RuleTimer2 0 ENDON ON Event#internet_fail DO IF ((VAR1>=3) AND (VAR2==0) AND (VAR3<3)) Backlog Add3 1; Var2 1; RuleTimer2 3600; Power1 0; Delay 100; Power1 1 ENDIF ENDON ON Rules#Timer=2 DO Var2 0 ENDON

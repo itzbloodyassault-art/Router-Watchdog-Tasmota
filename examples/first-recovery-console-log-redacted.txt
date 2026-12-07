@@ -1,0 +1,28 @@
+# Redacted excerpt from the first end-to-end recovery test
+# Date: 2026-11-28
+# Device IP, Wi-Fi SSID, BSSID and other identifiers intentionally omitted.
+
+15:57:40 Google ping result: Success=0, Timeout=4
+15:57:40 Rule starts Cloudflare ping using Backlog
+15:57:45 Cloudflare ping result: Success=0, Timeout=4
+15:57:45 Add1 result: 1
+
+16:02:41 Google ping result: Success=0, Timeout=4
+16:02:41 Rule starts Cloudflare ping using Backlog
+16:02:46 Cloudflare ping result: Success=0, Timeout=4
+16:02:46 Add1 result: 2
+
+16:07:42 Google ping result: Success=0, Timeout=4
+16:07:42 Rule starts Cloudflare ping using Backlog
+16:07:47 Cloudflare ping result: Success=0, Timeout=4
+16:07:47 Add1 result: 3
+16:07:47 internet_fail event triggers Rule2
+16:07:47 Add3 result: 1
+16:07:47 Var2 set to 1
+16:07:48 RuleTimer2 set to 3600 seconds
+16:07:48 Relay POWER OFF
+16:07:48 Delay 100 begins
+16:07:58 Relay POWER ON
+
+# This validates the first failed-check threshold and first 10-second relay
+# power cycle. It does NOT by itself validate the later cooldown attempts.

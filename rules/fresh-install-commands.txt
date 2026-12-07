@@ -1,0 +1,25 @@
+# Fresh-device installation sequence. Run each command in Tasmota Console.
+
+PowerOnState 1
+
+# Install Rule1 (monitoring)
+Rule1 ON System#Boot DO Backlog Var1 0; Var2 0; Var3 0; RuleTimer1 300; RuleTimer2 0 ENDON ON Rules#Timer=1 DO Backlog RuleTimer1 300; Ping4 8.8.8.8 ENDON ON Ping#8.8.8.8#Success>0 DO Event internet_ok ENDON ON Ping#8.8.8.8#Success==0 DO Backlog Ping4 1.1.1.1 ENDON ON Ping#1.1.1.1#Success>0 DO Event internet_ok ENDON ON Ping#1.1.1.1#Success==0 DO Backlog Add1 1; Event internet_fail ENDON
+
+# Install Rule2 (recovery)
+Rule2 ON Event#internet_ok DO Backlog Var1 0; Var2 0; Var3 0; RuleTimer2 0 ENDON ON Event#internet_fail DO IF ((VAR1>=3) AND (VAR2==0) AND (VAR3<3)) Backlog Add3 1; Var2 1; RuleTimer2 3600; Power1 0; Delay 100; Power1 1 ENDIF ENDON ON Rules#Timer=2 DO Var2 0 ENDON
+
+# Enable both rule sets and turn off one-shot detection
+Backlog Rule1 1; Rule2 1; Rule1 4; Rule2 4
+
+# Initialize counters and start 5-minute monitoring
+Backlog Var1 0; Var2 0; Var3 0; RuleTimer1 300; RuleTimer2 0
+
+# Verification commands (run individually)
+Rule1
+Rule2
+Var
+RuleTimer1
+RuleTimer2
+Power
+Ping4 8.8.8.8
+Ping4 1.1.1.1
