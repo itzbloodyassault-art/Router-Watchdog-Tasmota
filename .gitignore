@@ -1,0 +1,12 @@
+# Firmware build artifacts (publish only if license/source obligations are addressed)
+*.bin
+*.bin.gz
+*.elf
+.pio/
+.platformio/
+
+# Local/private configuration and logs
+secrets.h
+private_config.h
+local.env
+*.private.log
